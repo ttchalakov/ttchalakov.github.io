@@ -1,0 +1,11 @@
+{% comment %}
+  Hook that al-folio's bib layout includes just before it prints an entry's venue line.
+  Working papers (techreport entries) and papers under review (unpublished entries) show their
+  howpublished text there, in italics, the way journal and conference names appear for published
+  papers. Under-review entries carry "Under review" in their note, which prints on the next line.
+{% endcomment %}
+{% if entry.howpublished %}
+  {% if entry.type == 'techreport' or entry.type == 'unpublished' %}
+    {% capture entrytype %}<em>{{ entry.howpublished }}</em>{% endcapture %}
+  {% endif %}
+{% endif %}
